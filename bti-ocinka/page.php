@@ -14,9 +14,11 @@ $path = trim($d['path'], '/');
 echo bti_hero($d, $post);
 
 /* Довільний текст із редактора (для SEO-текстів) */
-if (trim($post->post_content) !== '') {
+$bti_text = function () use ($post) {
+    if (trim($post->post_content) === '') return;
     echo '<section class="sec"><div class="wrap content">'; the_content(); echo '</div></section>';
-}
+};
+if ($d['kind'] !== 'hub') $bti_text();   // у розділах спершу картки послуг, текст — після них
 
 /* ---------- розділи ---------- */
 if ($d['kind'] === 'hub') {
@@ -33,6 +35,8 @@ if ($d['kind'] === 'hub') {
         echo bti_section($path === 'kyivska-oblast' ? 'Міста' : 'Послуги', bti_cards($kids));
     }
 }
+
+if ($d['kind'] === 'hub') $bti_text();
 
 /* ---------- послуги та міста ---------- */
 if (in_array($d['kind'], ['service', 'geo'], true)) {

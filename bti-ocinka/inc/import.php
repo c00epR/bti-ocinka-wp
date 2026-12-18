@@ -104,6 +104,7 @@ function bti_run_import(bool $fill_empty = false): array {
     if ($cat = get_category(1)) wp_update_term(1, 'category', ['name' => 'Статті', 'slug' => 'statti']);
 
     bti_apply_content();
+    bti_hide_pages($data['hide'] ?? []);
     flush_rewrite_rules();
     update_option('bti_imported', time());
     update_option('bti_data_version', (int)($data['version'] ?? 1));
@@ -200,6 +201,7 @@ function bti_migrate_data(array $new): array {
     }
     update_option('bti_redirects', $new['redirects'] ?? []);
     $log['content'] = bti_apply_content();
+    $log['hidden'] = bti_hide_pages($new['hide'] ?? []);
 
     // Опис головної для Google — якщо не змінювали в «Сайт БТІ»
     $s = get_option('bti_settings', []);
@@ -219,6 +221,28 @@ add_action('template_redirect', function () {
     $path = trailingslashit(wp_parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
     if (isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 301); exit; }
 }, 1);
+
+/**
+ * Тимчасово приховані сторінки (ключ "hide" у pages.json): стають чернетками,
+ * а їхні адреси тимчасово (302) ведуть на вказану сторінку. Щоб повернути —
+ * достатньо опублікувати сторінку в адмінці.
+ */
+function bti_hide_pages(array $hide): array {
+    $done = [];
+    foreach ($hide as $from => $to) {
+        $pg = get_page_by_path(trim($from, '/'), OBJECT, 'page');
+        if ($pg && $pg->post_status === 'publish') { wp_update_post(['ID' => $pg->ID, 'post_status' => 'draft']); $done[] = $from; }
+    }
+    update_option('bti_hidden', $hide);
+    return $done;
+}
+add_action('template_redirect', function () {
+    if (!is_404()) return;
+    $map = get_option('bti_hidden', []);
+    $path = trailingslashit(wp_parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
+    if (is_array($map) && isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 302); exit; }
+}, 2);
+
 
 /**
  * SEO-тексти з data/content/*.html.

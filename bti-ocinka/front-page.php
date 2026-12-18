@@ -53,13 +53,21 @@ function bti_home_hero_calc(): string {
 
 function bti_home_services(): string {
     $grp = bti_bti_groups();
-    $block = fn(string $title, array $ps, string $cap) => '<h3 class="svc-sub">' . esc_html($title) . '</h3>' . bti_price_table($ps, $cap);
-    $bti = '<div class="panel" id="p-bti">'
-         . $block('Технічний паспорт', bti_children(bti_page('bti/tehpasport')), 'Ціни на технічний паспорт')
-         . $block('Довідки та висновки', $grp['dovidky'], 'Ціни на довідки та висновки')
-         . $block('Будівництво, введення в експлуатацію, реєстрація', $grp['budivnytstvo'], 'Ціни на супровід будівництва')
-         . '<div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn btn-primary" href="' . esc_url(bti_url('bti/tehpasport')) . '">Усі види техпаспортів</a>'
-         . '<span style="color:var(--ink-2);font-size:15px">Виїзд інженера на замір — по Києву та області</span></div></div>';
+    $col = function (string $title, string $ico_path, array $ps, string $more_url, string $more) {
+        $rows = '';
+        foreach ($ps as $p) {
+            $x = bti_data($p);
+            if (!$x['price']) continue;
+            $rows .= sprintf('<li><a href="%s"><span>%s</span><b>%s</b></a></li>', esc_url(get_permalink($p)), esc_html($x['h1']), esc_html($x['price']));
+        }
+        return '<div class="svc-col"><div class="svc-head">' . bti_icon($ico_path) . '<h3>' . esc_html($title) . '</h3></div><ul class="svc-list">' . $rows . '</ul>'
+             . '<a class="svc-more" href="' . esc_url($more_url) . '">' . esc_html($more) . '</a></div>';
+    };
+    $bti = '<div class="panel" id="p-bti"><div class="svc-cols">'
+         . $col('Технічний паспорт', 'bti/tehpasport', bti_children(bti_page('bti/tehpasport')), bti_url('bti/tehpasport'), 'Усе про техпаспорти')
+         . $col('Довідки та висновки', 'bti/dovidka', $grp['dovidky'], bti_url('bti'), 'Усі послуги БТІ')
+         . $col('Будівництво та реєстрація', 'bti/vvedennya', $grp['budivnytstvo'], bti_url('bti/vvedennya-v-ekspluatatsiyu'), 'Введення в експлуатацію під ключ')
+         . '</div></div>';
     $oc = array_filter(bti_children(bti_page('ocinka')), fn($p) => !bti_is_intent($p));
     $ocinka = '<div class="panel" id="p-ocinka" hidden>' . bti_cards($oc) . file_get_contents(BTI_DIR . '/parts/home-ocinka-note.html') . '</div>';
     return $bti . $ocinka;

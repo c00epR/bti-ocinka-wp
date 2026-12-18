@@ -85,7 +85,7 @@ function bti_cards(array $posts, bool $show_price = true): string {
     foreach ($posts as $p) {
         $d = bti_data($p);
         $price = ($show_price && $d['price']) ? sprintf('<div class="price"><b>%s</b><span>%s</span></div>', esc_html($d['price']), esc_html($d['term'])) : '';
-        $out .= sprintf('<a class="card card-link" href="%s"><h3>%s</h3><p>%s</p>%s</a>', esc_url(get_permalink($p)), esc_html($d['h1']), esc_html($d['desc']), $price);
+        $out .= sprintf('<a class="card card-link" href="%s">%s<h3>%s</h3><p>%s</p>%s</a>', esc_url(get_permalink($p)), bti_icon($d['path'] ?? ''), esc_html($d['h1']), esc_html($d['desc']), $price);
     }
     return '<div class="price-grid">' . $out . '</div>';
 }
@@ -119,15 +119,16 @@ function bti_hero(array $d, $post): string {
         $path = $d['path'];
         $note = str_starts_with($path, '/ocinka/') ? 'Реєстрація звіту у ФДМУ включена · оплата після отримання'
               : (str_starts_with($path, '/bti/tehpasport/') ? 'Внесення в ЄДЕССБ включено · оплата після отримання' : 'Оплата після отримання');
-        $term = $d['term'] ? '<small>Термін</small><b>' . esc_html($d['term']) . '</b>' : '';
-        $box = sprintf('<aside class="pricebox" aria-label="Вартість і термін"><small>Вартість</small><strong>%s</strong>%s
+        $term = $d['term'] ? '<div><small>Термін</small><b>' . esc_html($d['term']) . '</b></div>' : '';
+        $box = sprintf('<aside class="pricebox" aria-label="Вартість і термін"><div class="pb-row"><div><small>Вартість</small><strong>%s</strong></div>%s</div>
 <a class="btn btn-marker" href="#order">Замовити</a><p>%s</p></aside>', esc_html($d['price']), $term, esc_html($note));
     }
-    return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid%s"><div><h1>%s</h1>%s
+    $side = '<div class="phero-side"><div class="sheet">' . bti_art($d['path'] ?? '') . '</div>' . $box . '</div>';
+    return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid"><div><h1>%s</h1>%s
 <div class="hero-cta"><a class="btn btn-primary" href="#order">Замовити</a><a class="btn btn-ghost" href="tel:%s">%s</a></div></div>%s</div></div></section>',
-        bti_crumbs($post), $d['price'] ? '' : ' no-aside', esc_html($d['h1']),
+        bti_crumbs($post), esc_html($d['h1']),
         $d['lead'] ? '<p class="lead">' . esc_html($d['lead']) . '</p>' : '',
-        esc_attr(bti_opt('phone_raw')), esc_html(bti_opt('phone')), $box);
+        esc_attr(bti_opt('phone_raw')), esc_html(bti_opt('phone')), $side);
 }
 
 function bti_related($post): string {
@@ -137,7 +138,7 @@ function bti_related($post): string {
     $sib = array_slice($sib, 0, 6);
     if (!$sib) return '';
     $links = '';
-    foreach ($sib as $p) $links .= '<a class="card-link-sm" href="' . esc_url(get_permalink($p)) . '">' . esc_html(bti_data($p)['h1']) . '</a>';
+    foreach ($sib as $p) { $x = bti_data($p); $links .= '<a class="card-link-sm" href="' . esc_url(get_permalink($p)) . '">' . bti_icon($x['path'] ?? '') . '<span>' . esc_html($x['h1']) . '</span></a>'; }
     return '<section class="sec" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Суміжні послуги</h2><div class="price-grid" style="margin-top:28px">' . $links . '</div></div></section>';
 }
 

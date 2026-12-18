@@ -9,8 +9,7 @@ add_action('after_setup_theme', function () {
 
 /* ---------- стилі й скрипти ---------- */
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('bti-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', [], null);
-    wp_enqueue_style('bti-style', BTI_URI . '/assets/css/style.css', ['bti-fonts'], BTI_VER);
+    wp_enqueue_style('bti-style', BTI_URI . '/assets/css/style.css', [], BTI_VER);
     wp_enqueue_style('bti-inner', BTI_URI . '/assets/css/inner.css', ['bti-style'], BTI_VER);
     wp_enqueue_script('bti-main', BTI_URI . '/assets/js/main.js', [], BTI_VER, ['in_footer' => true, 'strategy' => 'defer']);
     if (is_page() && get_post_field('post_name') === 'kalkulyator-podatkiv') {
@@ -88,3 +87,26 @@ function bti_purge_cache(): void {
 // Зміна налаштувань «Сайт БТІ» (телефон, відгуки…) теж має одразу з'являтись на всіх сторінках
 add_action('update_option_bti_settings', 'bti_purge_cache');
 add_action('update_option_bti_reviews_text', 'bti_purge_cache');
+
+/* шрифти лежать у темі: без запитів до Google, основні накреслення підвантажуються заздалегідь */
+add_action('wp_head', function () {
+    foreach (['onest-cyrillic', 'geologica-cyrillic'] as $f) {
+        printf('<link rel="preload" href="%s/assets/fonts/%s-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' . "\n", esc_url(BTI_URI), $f);
+    }
+}, 1);
+
+/* Текст із редактора: кожен розділ (h2) — рядок на всю ширину: заголовок ліворуч, текст праворуч */
+add_filter('the_content', function ($html) {
+    if (is_admin() || !is_singular() || !in_the_loop() || stripos($html, '<h2') === false) return $html;
+    $parts = preg_split('/(?=<h2[\s>])/i', $html);
+    $out = '';
+    foreach ($parts as $part) {
+        if (trim($part) === '') continue;
+        if (preg_match('/^(<h2[^>]*>.*?<\/h2>)(.*)$/is', $part, $m)) {
+            $out .= '<div class="tx-row">' . $m[1] . '<div class="tx-body">' . $m[2] . '</div></div>';
+        } else {
+            $out .= '<div class="tx-row tx-intro"><div class="tx-body">' . $part . '</div></div>';
+        }
+    }
+    return '<div class="tx">' . $out . '</div>';
+}, 20);
