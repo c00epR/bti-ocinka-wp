@@ -95,20 +95,17 @@ add_action('wp_head', function () {
     }
 }, 1);
 
-/* Текст із редактора: кожен розділ (h2) — рядок на всю ширину: заголовок ліворуч, текст праворуч */
+/* Текст із редактора: звичайна подача — заголовок над текстом, праворуч зміст сторінки */
 add_filter('the_content', function ($html) {
     if (is_admin() || !is_singular() || !in_the_loop() || stripos($html, '<h2') === false) return $html;
-    $parts = preg_split('/(?=<h2[\s>])/i', $html);
-    $out = '';
-    foreach ($parts as $part) {
-        if (trim($part) === '') continue;
-        if (preg_match('/^(<h2[^>]*>.*?<\/h2>)(.*)$/is', $part, $m)) {
-            $out .= '<div class="tx-row">' . $m[1] . '<div class="tx-body">' . $m[2] . '</div></div>';
-        } else {
-            $out .= '<div class="tx-row tx-intro"><div class="tx-body">' . $part . '</div></div>';
-        }
-    }
-    return '<div class="tx">' . $out . '</div>';
+    $toc = ''; $n = 0;
+    $html = preg_replace_callback('/<h2([^>]*)>(.*?)<\/h2>/is', function ($m) use (&$toc, &$n) {
+        $n++;
+        $toc .= '<li><a href="#s' . $n . '">' . esc_html(wp_strip_all_tags($m[2])) . '</a></li>';
+        return '<h2 id="s' . $n . '"' . $m[1] . '>' . $m[2] . '</h2>';
+    }, $html);
+    $aside = $n >= 3 ? '<aside class="tx-toc" aria-label="Зміст сторінки"><b>На цій сторінці</b><ol>' . $toc . '</ol></aside>' : '';
+    return '<div class="tx' . ($aside ? '' : ' tx-solo') . '"><div class="tx-main">' . $html . '</div>' . $aside . '</div>';
 }, 20);
 
 /* блог: усі статті на одній сторінці */

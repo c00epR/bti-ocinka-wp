@@ -306,3 +306,26 @@ section{padding:56px 0}
 .phero .btn-marker{padding-left:34px;padding-right:34px}
 @media (max-width:600px){.hero-stats{width:100%}.hero-stats>div{flex:1 1 auto;padding:12px 16px}.hero-stats .hs-price{font-size:22px}}
 @media (max-width:600px){.hero-stats{flex-direction:column}.hero-stats>div+div{border-left:0;border-top:1px solid var(--line)}.phero .hero-cta .btn{flex:1 1 auto}}
+
+/* ================= v1.11: звичайна подача тексту + зміст праворуч ================= */
+.tx{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.tx.tx-solo{grid-template-columns:minmax(0,1fr)}
+.tx-main{font-size:17px;line-height:1.7;min-width:0}
+.content .tx-main h2{margin:38px 0 14px;font-size:clamp(22px,2.2vw,27px);line-height:1.25;scroll-margin-top:96px}
+.content .tx-main>h2:first-child{margin-top:0}
+.tx-main>:last-child{margin-bottom:0}
+.tx-toc{position:sticky;top:96px;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#F6F9FC}
+.tx-toc b{display:block;font-family:var(--font-head);font-weight:600;font-size:16px;margin-bottom:10px}
+.content .tx-toc ol{list-style:none;margin:0;padding:0;counter-reset:t;display:grid;gap:2px}
+.tx-toc li{counter-increment:t;margin:0}
+.tx-toc a{display:flex;gap:10px;padding:7px 0;font-size:15px;line-height:1.35;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.tx-toc li:first-child a{border-top:0}
+.tx-toc a::before{content:counter(t);flex:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--stamp);display:grid;place-items:center;margin-top:-1px}
+.tx-toc a:hover{color:var(--stamp)}
+.tx-main .tbl,.tx-main .note,.tx-main .nsteps{margin-bottom:18px}
+.tx-main .tbl{width:100%;border-collapse:collapse;font-size:15.5px;border:1px solid var(--line)}
+.tx-main .tbl th{background:var(--ink);color:#fff;font-family:var(--font-head);font-weight:600;font-size:14.5px;text-align:left;padding:11px 14px;border:0}
+.tx-main .tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tx-main .tbl tbody tr:nth-child(even) td{background:#F6F9FC}
+.tx-main .tbl td:first-child{font-weight:600}
+@media (max-width:980px){.tx{grid-template-columns:1fr;gap:0}.tx-toc{display:none}}
