@@ -137,3 +137,7 @@ figcaption{font-size:13.5px;color:var(--ink-2);margin-top:8px}
 .empty-note{color:var(--ink-2)}
 .svc-sub{margin:30px 0 4px;font-size:17px}
 .svc-sub:first-child{margin-top:0}
+/* текст із редактора — по лівому краю, як решта сторінки */
+.wrap.content{max-width:var(--w)}
+.wrap.content>*{max-width:820px}
+.content h2{font-size:clamp(22px,2.4vw,28px)}

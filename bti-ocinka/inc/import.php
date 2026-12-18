@@ -103,6 +103,7 @@ function bti_run_import(bool $fill_empty = false): array {
     update_option('posts_per_page', 12);
     if ($cat = get_category(1)) wp_update_term(1, 'category', ['name' => 'Статті', 'slug' => 'statti']);
 
+    bti_apply_content();
     flush_rewrite_rules();
     update_option('bti_imported', time());
     update_option('bti_data_version', (int)($data['version'] ?? 1));
@@ -198,6 +199,7 @@ function bti_migrate_data(array $new): array {
         }
     }
     update_option('bti_redirects', $new['redirects'] ?? []);
+    $log['content'] = bti_apply_content();
 
     // Опис головної для Google — якщо не змінювали в «Сайт БТІ»
     $s = get_option('bti_settings', []);
@@ -217,3 +219,16 @@ add_action('template_redirect', function () {
     $path = trailingslashit(wp_parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
     if (isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 301); exit; }
 }, 1);
+
+/** SEO-тексти з data/content/*.html — лише у сторінки, де текст у редакторі ще порожній */
+function bti_apply_content(): array {
+    $done = [];
+    foreach (glob(BTI_DIR . '/data/content/*.html') ?: [] as $f) {
+        $path = str_replace('__', '/', basename($f, '.html'));
+        $page = get_page_by_path($path, OBJECT, 'page');
+        if (!$page || trim($page->post_content) !== '') continue;
+        wp_update_post(['ID' => $page->ID, 'post_content' => file_get_contents($f)]);
+        $done[] = '/' . $path . '/';
+    }
+    return $done;
+}
