@@ -123,13 +123,12 @@ function bti_hero(array $d, $post): string {
         $stats = '<dl class="hero-stats"><div><dt>Вартість</dt><dd class="hs-price">' . esc_html($d['price']) . '</dd></div>'
                . ($d['term'] ? '<div><dt>Термін</dt><dd>' . esc_html($d['term']) . '</dd></div>' : '') . '</dl>';
     }
-    return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid"><div><h1>%s</h1>%s%s
-<div class="hero-cta"><a class="btn btn-marker" href="#order">Замовити</a><a class="btn btn-ghost" href="tel:%s">%s</a></div>%s</div><div class="phero-side"><div class="sheet">%s</div></div></div></div></section>',
+    // Кнопка замовлення — лише там, де є послуга з ціною; телефон уже є в меню та у плаваючій кнопці.
+    $cta = $d['price'] ? '<div class="hero-cta"><a class="btn btn-marker" href="#order">Замовити</a>' . ($note ? '<span class="hero-note">' . esc_html($note) . '</span>' : '') . '</div>' : '';
+    return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid"><div><h1>%s</h1>%s%s%s</div><div class="phero-side"><div class="sheet">%s</div></div></div></div></section>',
         bti_crumbs($post), esc_html($d['h1']),
         $d['lead'] ? '<p class="lead">' . esc_html($d['lead']) . '</p>' : '',
-        $stats,
-        esc_attr(bti_opt('phone_raw')), esc_html(bti_opt('phone')),
-        $note ? '<p class="hero-note">' . esc_html($note) . '</p>' : '',
+        $stats, $cta,
         bti_art($d['path'] ?? ''));
 }
 

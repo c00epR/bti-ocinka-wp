@@ -329,3 +329,6 @@ section{padding:56px 0}
 .tx-main .tbl tbody tr:nth-child(even) td{background:#F6F9FC}
 .tx-main .tbl td:first-child{font-weight:600}
 @media (max-width:980px){.tx{grid-template-columns:1fr;gap:0}.tx-toc{display:none}}
+.phero .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.phero .hero-cta .hero-note{margin:0;max-width:300px;line-height:1.4}
+.phero .lead:last-child{margin-bottom:0}

@@ -112,3 +112,9 @@ add_filter('the_content', function ($html) {
 add_action('pre_get_posts', function ($q) {
     if (!is_admin() && $q->is_main_query() && $q->is_home()) $q->set('posts_per_page', 30);
 });
+
+/* Поки сайт допрацьовується, сторінки не кешуються (плагін LiteSpeed Cache лишається встановленим).
+   Щоб повернути кеш — у functions.php поставити BTI_NO_CACHE = false. */
+add_action('wp', function () {
+    if (defined('BTI_NO_CACHE') && BTI_NO_CACHE) do_action('litespeed_control_set_nocache', 'bti: кеш тимчасово вимкнено');
+}, 1);
