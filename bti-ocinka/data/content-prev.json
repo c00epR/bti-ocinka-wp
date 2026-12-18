@@ -1,56 +1,264 @@
 {
-"kyivska-oblast/sofiivska-borshchahivka": "f9ed19efec782fc9b2671f2b654c702d",
-"bti/akt-obstezhennya": "4ea20e4d3c316be0aafe9cf1c738ec60",
-"kyivska-oblast/obukhiv": "bc71135273fe956f90ac9d8b309d0b7d",
-"ocinka/dlya-daruvannya": "51c23f11edb5d3f812e90dd87e3df14f",
-"bti/tehpasport/na-dachu": "6f1fe4f3abc5125244bd57cdc69338f3",
-"bti/skhema-namiriv-zabudovy": "7571c56d862ad04fc0ecb35648baf8ca",
-"kyivska-oblast/irpin": "03a0684a5c1556d0324c9278762d95ba",
-"kyivska-oblast/vyshneve": "7ca4f8fc4c137e90842e3eddabe59a0f",
-"ocinka/harazha": "b6dc88273411361406421a07217e9bd7",
-"ocinka/dlya-spadshchyny": "da996fbdafde5517b4923d081570c72d",
-"bti": "b096fca346f7eadec3172554c4b2004c",
-"kyivska-oblast/boyarka": "19bb2eeb3de8aca8fb86015f3fb8614d",
-"kyivska-oblast/vyshhorod": "c30613808b95885ae375a32e268cc591",
-"kyivska-oblast/bila-tserkva": "39ebe85a002c171ee162755f26073f67",
-"bti/povidomlennya-pro-hotovnist": "fc2a8afb2a94e921599c7e23c1b715ec",
-"bti/vysnovok-pro-obiednannia": "885961422e4f3253131f31e22ecb9f3d",
-"ocinka/dlya-prodazhu": "fb76fc648be2bc076368a5186a51599d",
-"bti/tehpasport/terminovo": "6d7caf0a7b72be4e4c3224ac65590ea2",
-"ocinka/komertsiynoi-neruhomosti": "3188cb9413457f62e0adf2c7ef6461ef",
-"bti/tehpasport/na-kvartyru": "69bde2cf47f76ee52d5f05d6a152fb52",
-"ocinka": "e67401c8d532bbf356033adf950f1369",
-"bti/dovidka-pro-znyshchennya": "bd346754a3380bcc9d0f8f60e91e2e30",
-"kyivska-oblast/boryspil": "40bfeedb6f970eea158d5ee29bc993cb",
-"bti/dovidka-pro-vidsotok-hotovnosti": "9355199a40af059c86b373b340fcb3d6",
-"bti/vysnovok-pro-podil-vydil": "7c362eadaa1696c46d53d0051cbcf642",
-"kyivska-oblast": "5f08de5df456fc443fe5521b51938c34",
-"ocinka/nezavershenoho-budivnytstva": "99d1fd6a77e7381f8cdfdb636ef627f2",
-"kyivska-oblast/fastiv": "17820467a8592f72eed1ae733d5cf324",
-"ocinka/dachi": "576715e46aa4ec8656d9f51a841be9c8",
-"bti/vvedennya-v-ekspluatatsiyu": "7b401c2a5300ce06c30d26cc0357ea4b",
-"bti/dovidka-pro-vidsutnist-zabudov": "caed8b80f81c90ad39f4eb4d49eb8698",
-"kyivska-oblast/brovary": "08b3b942d67bafd0c4edca3567a9e6ad",
-"bti/povidomlennya-pro-pochatok-robit": "a2d0a1e9a0ae8e83720d2df31591bf01",
-"ocinka/kimnaty-chastky": "0ba56c8d9fbf3822b648ea20f57731f4",
-"bti/uzakonennya-samobudu": "99b9b2617768bd81c6802a9638a3833e",
-"bti/tehpasport/na-nezhytlove-prymishchennya": "dafddc6181befb564fd2052a0ca94fcb",
-"bti/tehpasport/vidnovlennya": "96fb794d882e48e19af637c91a1768a4",
-"ocinka/terminova": "b91ac3be430b7c6dd273a7753570d508",
-"bti/reiestratsiia-prava-vlasnosti": "92393ba03a48fd4567e283bf1a647290",
-"ocinka/budynku": "196f5bab07f1f24491fe9c3bcaa7b228",
-"bti/tehpasport/na-harazh": "94edbe5491a2e135c381534bfb9ed019",
-"ocinka/avto": "6bb4ebfd95b4bd2a8b0643be0163c99f",
-"kyivska-oblast/petropavlivska-borshchahivka": "e9df8387859afbebc92f6996f473d7e9",
-"bti/dovidka-kharakterystyka": "9a3667e809f041e3dd799b482317b25a",
-"ocinka/dlya-notariusa": "63cd1bb7ab06b7b640693cfdb32aa558",
-"bti/tehpasport/na-bahatokvartyrnyi-budynok": "25783808607ef4488609fe7d83109776",
-"ocinka/kvartyry": "6f4405644dfd29bec673a977fd86cff6",
-"bti/tehpasport/na-nezavershene-budivnytstvo": "45627f9c8982d2494689e1cad5ebe930",
-"bti/otrymannya-adresy": "b4b2af83a5e570a7dfe688b117fc1823",
-"ocinka/zemelnoi-dilyanky": "e8f82c6df925fa9b2f8ca5afa6f7a7b8",
-"bti/tehpasport": "72506d499c20b042f22ad4eb34a20449",
-"bti/tehpasport/na-budynok": "f2f30dbf565cfc785fb5b6eae4d8955d",
-"bti/obstezhennya-znyshchenoho-mayna": "1bec5bbd120687ae97dcf4ebf32b7978",
-"kyivska-oblast/bucha": "7496f5734642c70b31c786751645314a"
+"kyivska-oblast/sofiivska-borshchahivka": [
+"f9ed19efec782fc9b2671f2b654c702d",
+"816e2162873a483957e75ee6407c1c63"
+],
+"bti/akt-obstezhennya": [
+"4ea20e4d3c316be0aafe9cf1c738ec60",
+"140304d2b338e07d45cec7f289642650"
+],
+"kyivska-oblast/obukhiv": [
+"bc71135273fe956f90ac9d8b309d0b7d",
+"e3b4ce9f62c66ca3d3e9413d33436a00"
+],
+"ocinka/dlya-daruvannya": [
+"51c23f11edb5d3f812e90dd87e3df14f",
+"8af814d2196a349b99512c4b8aae4125"
+],
+"bti/tehpasport/na-dachu": [
+"6f1fe4f3abc5125244bd57cdc69338f3",
+"9329f80ed2370fe207bcb5e94505a6bb"
+],
+"bti/skhema-namiriv-zabudovy": [
+"7571c56d862ad04fc0ecb35648baf8ca",
+"cb9bc89172631631b2481b83c6793805"
+],
+"kyivska-oblast/irpin": [
+"03a0684a5c1556d0324c9278762d95ba",
+"c0c725b2c4adae057ebd6dffdaa7ffb4"
+],
+"kyivska-oblast/vyshneve": [
+"7ca4f8fc4c137e90842e3eddabe59a0f",
+"bfd8e5a1cba197f44e10298c811fe385"
+],
+"ocinka/harazha": [
+"b6dc88273411361406421a07217e9bd7",
+"4f9f0b746df3cdbaf40b81f80cc5b00a"
+],
+"ocinka/dlya-spadshchyny": [
+"da996fbdafde5517b4923d081570c72d"
+],
+"bti": [
+"b096fca346f7eadec3172554c4b2004c"
+],
+"kyivska-oblast/boyarka": [
+"19bb2eeb3de8aca8fb86015f3fb8614d",
+"c668d6837269b7d85523915fa2edfcef"
+],
+"kyivska-oblast/vyshhorod": [
+"c30613808b95885ae375a32e268cc591",
+"94406c2e1ff1a1cee5bb38b707bbf79a"
+],
+"kyivska-oblast/bila-tserkva": [
+"39ebe85a002c171ee162755f26073f67",
+"2ae15f9c980d7c83f78b0ef177b10a9f"
+],
+"bti/povidomlennya-pro-hotovnist": [
+"fc2a8afb2a94e921599c7e23c1b715ec",
+"7cedef8ac94fbf9c55452a2397cf9a82"
+],
+"bti/vysnovok-pro-obiednannia": [
+"885961422e4f3253131f31e22ecb9f3d",
+"7cb0801f38c35b4a3df58181153ecb78"
+],
+"ocinka/dlya-prodazhu": [
+"fb76fc648be2bc076368a5186a51599d"
+],
+"bti/tehpasport/terminovo": [
+"6d7caf0a7b72be4e4c3224ac65590ea2",
+"efbf13fea4a4ec6457139a6545ccf19c"
+],
+"ocinka/komertsiynoi-neruhomosti": [
+"3188cb9413457f62e0adf2c7ef6461ef",
+"c787cd91d9a352964e43fe61416d9e57"
+],
+"bti/tehpasport/na-kvartyru": [
+"69bde2cf47f76ee52d5f05d6a152fb52"
+],
+"ocinka": [
+"e67401c8d532bbf356033adf950f1369"
+],
+"bti/dovidka-pro-znyshchennya": [
+"bd346754a3380bcc9d0f8f60e91e2e30",
+"f5a0aeb94ea2a75281ed0662af7320b6"
+],
+"kyivska-oblast/boryspil": [
+"40bfeedb6f970eea158d5ee29bc993cb",
+"2fa08d5a901f01519bad91e4f5b03a6d"
+],
+"bti/dovidka-pro-vidsotok-hotovnosti": [
+"9355199a40af059c86b373b340fcb3d6",
+"69433b5c19b10c7100c88ef0af3701ad"
+],
+"bti/vysnovok-pro-podil-vydil": [
+"7c362eadaa1696c46d53d0051cbcf642",
+"5add3d8a3a05b6862272276423b7c263"
+],
+"kyivska-oblast": [
+"5f08de5df456fc443fe5521b51938c34"
+],
+"ocinka/nezavershenoho-budivnytstva": [
+"99d1fd6a77e7381f8cdfdb636ef627f2",
+"0827cb26c578bde3518cb8931e89640d"
+],
+"kyivska-oblast/fastiv": [
+"17820467a8592f72eed1ae733d5cf324",
+"47e50a7a59f0d226bb5c858da0bed823"
+],
+"ocinka/dachi": [
+"576715e46aa4ec8656d9f51a841be9c8",
+"506287b8806d67e7c50c9baab8072618"
+],
+"bti/vvedennya-v-ekspluatatsiyu": [
+"7b401c2a5300ce06c30d26cc0357ea4b"
+],
+"bti/dovidka-pro-vidsutnist-zabudov": [
+"caed8b80f81c90ad39f4eb4d49eb8698",
+"65f09955ced80c7a2087add8e97725cb"
+],
+"kyivska-oblast/brovary": [
+"08b3b942d67bafd0c4edca3567a9e6ad",
+"38e4710e39e5b0cc7fc29eb5ff85cf7a"
+],
+"bti/povidomlennya-pro-pochatok-robit": [
+"a2d0a1e9a0ae8e83720d2df31591bf01",
+"6867afb0a08f8465ff028cff8be945ac"
+],
+"ocinka/kimnaty-chastky": [
+"0ba56c8d9fbf3822b648ea20f57731f4",
+"4f356694409d76bbdc945966f4bf0750"
+],
+"bti/uzakonennya-samobudu": [
+"99b9b2617768bd81c6802a9638a3833e"
+],
+"bti/tehpasport/na-nezhytlove-prymishchennya": [
+"dafddc6181befb564fd2052a0ca94fcb",
+"dd2ff67a77fe937464792399ec6b2c7f"
+],
+"bti/tehpasport/vidnovlennya": [
+"96fb794d882e48e19af637c91a1768a4",
+"61defd8e50bbab20754834d7fd67da9e"
+],
+"ocinka/terminova": [
+"b91ac3be430b7c6dd273a7753570d508",
+"05481c3c58ef080c6998e9103b30304d"
+],
+"bti/reiestratsiia-prava-vlasnosti": [
+"92393ba03a48fd4567e283bf1a647290",
+"323520389a95ab2eafde3f5b6ae356ea"
+],
+"ocinka/budynku": [
+"196f5bab07f1f24491fe9c3bcaa7b228"
+],
+"bti/tehpasport/na-harazh": [
+"94edbe5491a2e135c381534bfb9ed019",
+"c7fd85f8c288e33573c8e197e68c43ba"
+],
+"ocinka/avto": [
+"6bb4ebfd95b4bd2a8b0643be0163c99f",
+"1fd618c65b84a7d63bc5e982d5b498c2"
+],
+"kyivska-oblast/petropavlivska-borshchahivka": [
+"e9df8387859afbebc92f6996f473d7e9",
+"aa73bdf41443fbf037feb0bb4cba7286"
+],
+"bti/dovidka-kharakterystyka": [
+"9a3667e809f041e3dd799b482317b25a",
+"f37946729869dc085a2da217bf60dd0a"
+],
+"ocinka/dlya-notariusa": [
+"63cd1bb7ab06b7b640693cfdb32aa558"
+],
+"bti/tehpasport/na-bahatokvartyrnyi-budynok": [
+"25783808607ef4488609fe7d83109776",
+"927fe1b36a6cd0ac89761f88df370af9"
+],
+"ocinka/kvartyry": [
+"6f4405644dfd29bec673a977fd86cff6"
+],
+"bti/tehpasport/na-nezavershene-budivnytstvo": [
+"45627f9c8982d2494689e1cad5ebe930",
+"25a67f5b9a80ee97416a3dd10b502c79"
+],
+"bti/otrymannya-adresy": [
+"b4b2af83a5e570a7dfe688b117fc1823",
+"9ab2e37e2e4004dbc468d19cbed0b2f6"
+],
+"ocinka/zemelnoi-dilyanky": [
+"e8f82c6df925fa9b2f8ca5afa6f7a7b8"
+],
+"bti/tehpasport": [
+"72506d499c20b042f22ad4eb34a20449"
+],
+"bti/tehpasport/na-budynok": [
+"f2f30dbf565cfc785fb5b6eae4d8955d"
+],
+"bti/obstezhennya-znyshchenoho-mayna": [
+"1bec5bbd120687ae97dcf4ebf32b7978",
+"429c4e89d2eb6268b2760b24bc6721be"
+],
+"kyivska-oblast/bucha": [
+"7496f5734642c70b31c786751645314a",
+"ed2926cf7f929f7a1df2bcb3d394fa68"
+],
+"blog/skilky-koshtuye-ocinka-kvartyry": [
+"6fd4e0891a8c35ba8bad881fa1e3152c"
+],
+"sertyfikaty": [
+"bb5312f21b898a7c59ee6a5442b6a243"
+],
+"blog/chy-potriben-tehpasport-dlya-prodazhu": [
+"6730e7aed61225a9da28032b63659798"
+],
+"vidhuky": [
+"7438bb81f675991dd092fd4c18a5ad25"
+],
+"blog/yak-pereviryty-zvit-u-fdmu": [
+"3deee89ee2d75211743f79bdc520fe0e"
+],
+"blog/yak-otrymaty-tehpasport": [
+"37f1b8347772663f9373569ebcf41ba2"
+],
+"blog/termin-dii-tehpasporta": [
+"961ce81fef692d5aec7aa655ca2b4458"
+],
+"blog/vvedennya-v-ekspluatatsiyu-pokrokovo": [
+"149b800865d879c4c592f63de1cb63cd"
+],
+"blog/ocinka-pry-rozluchenni-yak": [
+"13e433afff7b7b6ae138660fdd206316"
+],
+"blog/znyshchene-mayno-yak-znyaty-z-obliku": [
+"ce0010da8946389ea71740f84eb5e809"
+],
+"pro-nas": [
+"5f6fd894150044912b25893462021673"
+],
+"blog/ocinka-zemli-ekspertna-vs-normatyvna": [
+"d4a3f190b21b14f57c5673edcfdbe95f"
+],
+"blog/dokumenty-dlya-ocinky": [
+"2f5522177f5edf581b7cf7df5a50ba44"
+],
+"blog/ocinka-dlya-notariusa-navishcho": [
+"1add7d957dfd159c5e43f67dfa4570c0"
+],
+"kontakty": [
+"d254518ddc58c5a7a7d80d30edf52775"
+],
+"tsiny": [
+"b1bbd5d189d07eac2927a54e63357b2c"
+],
+"blog/chy-potribna-ocinka-pry-spadshchyni": [
+"7df6af9872ef6959f22db90002daef68"
+],
+"blog/skilky-diysna-ocinka": [
+"ecfd47c78a3a46e349f8a749d2334234"
+],
+"blog/podatky-pry-prodazhu-kvartyry": [
+"73dd0e8b401ca57880f1a8fb4cadb9af"
+],
+"blog/yedessb-shcho-tse": [
+"b55a40adab37b5ee211b23fa0854767e"
+]
 }

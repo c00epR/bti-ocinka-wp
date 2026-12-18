@@ -110,3 +110,8 @@ add_filter('the_content', function ($html) {
     }
     return '<div class="tx">' . $out . '</div>';
 }, 20);
+
+/* блог: усі статті на одній сторінці */
+add_action('pre_get_posts', function ($q) {
+    if (!is_admin() && $q->is_main_query() && $q->is_home()) $q->set('posts_per_page', 30);
+});

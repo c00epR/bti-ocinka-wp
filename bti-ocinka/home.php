@@ -10,10 +10,10 @@ if (have_posts()) {
     $cards = '';
     while (have_posts()) { the_post();
         $x = bti_data(get_post());
-        $cards .= sprintf('<a class="card card-link" href="%s"><h3>%s</h3><p>%s</p><div class="price"><span>%s</span></div></a>',
-            esc_url(get_permalink()), esc_html($x['h1']), esc_html($x['desc']), esc_html(get_the_date()));
+        $cards .= sprintf('<a class="card card-link card-art" href="%s"><div class="sheet">%s</div><h3>%s</h3><p>%s</p></a>',
+            esc_url(get_permalink()), bti_art('blog/' . get_post_field('post_name')), esc_html($x['h1']), esc_html($x['desc']));
     }
-    echo bti_section('Статті', '<div class="price-grid">' . $cards . '</div>' . get_the_posts_pagination(['mid_size' => 1]));
+    echo bti_section('Статті', '<div class="price-grid">' . $cards . '</div>' . get_the_posts_pagination(['mid_size' => 1, 'screen_reader_text' => 'Сторінки']));
 } else {
     echo bti_section('Статті', '<p class="empty-note">Статті готуються. Поки що відповімо на будь-яке питання по телефону ' . esc_html(bti_opt('phone')) . '.</p>');
 }

@@ -9,13 +9,13 @@ if (!defined('ABSPATH')) exit;
 function bti_art_type(string $path): string {
     $p = trim($path, '/');
     $map = [
-        'car'    => ['avto'],
+        'car'    => ['ocinka/avto'],
         'clock'  => ['termin'],
         'garage' => ['harazh'],
-        'land'   => ['zemel', 'skhema-namiriv', 'vidsutnist-zabudov', 'adres'],
+        'land'   => ['zemel', 'zemli', 'skhema-namiriv', 'vidsutnist-zabudov', 'adres'],
         'office' => ['komerts', 'nezhytlov', 'bahatokvartyr'],
         'build'  => ['nezaversh', 'pochatok-robit', 'hotovn', 'znyshch'],
-        'house'  => ['budynok', 'budynku', 'dach', 'vvedennya', 'uzakonennya', 'podil', 'obiednan', 'kyivska-oblast'],
+        'house'  => ['rozluchenn', 'budynok', 'budynku', 'dach', 'vvedennya', 'uzakonennya', 'podil', 'obiednan', 'kyivska-oblast'],
         'flat'   => ['kvartyr', 'kimnaty', 'tehpasport'],
     ];
     foreach ($map as $type => $keys) foreach ($keys as $k) if (strpos($p, $k) !== false) return $type;

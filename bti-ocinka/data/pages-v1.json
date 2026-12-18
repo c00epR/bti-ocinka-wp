@@ -2158,7 +2158,7 @@
    "order": 77
   }
  ],
- "version": 5,
+ "version": 6,
  "redirects": {
   "/ocinka/dlya-ipoteky/": "/ocinka/kvartyry/",
   "/ocinka/dlya-sudu/": "/ocinka/",
@@ -2170,5 +2170,19 @@
   "/bti/perevedennya-zhytlove-nezhytlove/": "/bti/",
   "/bti/tehnichna-inventaryzatsiya/": "/bti/tehpasport/",
   "/blog/yak-uzakonyty-pereplanuvannya/": "/blog/"
+ },
+ "hide": {
+  "/kyivska-oblast/brovary/": "/kyivska-oblast/",
+  "/kyivska-oblast/boryspil/": "/kyivska-oblast/",
+  "/kyivska-oblast/irpin/": "/kyivska-oblast/",
+  "/kyivska-oblast/bucha/": "/kyivska-oblast/",
+  "/kyivska-oblast/vyshneve/": "/kyivska-oblast/",
+  "/kyivska-oblast/vyshhorod/": "/kyivska-oblast/",
+  "/kyivska-oblast/obukhiv/": "/kyivska-oblast/",
+  "/kyivska-oblast/fastiv/": "/kyivska-oblast/",
+  "/kyivska-oblast/bila-tserkva/": "/kyivska-oblast/",
+  "/kyivska-oblast/boyarka/": "/kyivska-oblast/",
+  "/kyivska-oblast/sofiivska-borshchahivka/": "/kyivska-oblast/",
+  "/kyivska-oblast/petropavlivska-borshchahivka/": "/kyivska-oblast/"
  }
 }

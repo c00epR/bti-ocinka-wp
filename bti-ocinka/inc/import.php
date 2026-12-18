@@ -260,7 +260,7 @@ function bti_apply_content(): array {
             $post = get_posts(['name' => substr($path, 5), 'post_type' => 'post', 'post_status' => ['draft', 'publish', 'pending'], 'numberposts' => 1])[0] ?? null;
             if (!$post) continue;
             $cur = trim($post->post_content);
-            $stub = $cur === '' || mb_strpos($cur, 'Чернетка') !== false || (isset($prev[$path]) && md5($cur) === $prev[$path]);
+            $stub = $cur === '' || mb_strpos($cur, 'Чернетка') !== false || in_array(md5($cur), (array)($prev[$path] ?? []), true);
             if (!$stub || $cur === $html) continue;
             $upd = ['ID' => $post->ID, 'post_content' => $html];
             if ($post->post_status === 'draft') { $upd['post_status'] = 'publish'; $upd['post_date'] = current_time('mysql'); $upd['post_date_gmt'] = current_time('mysql', true); }
@@ -271,7 +271,7 @@ function bti_apply_content(): array {
             if (!$page) continue;
             $cur = trim($page->post_content);
             if ($cur === $html) continue;
-            if ($cur !== '' && !(isset($prev[$path]) && md5($cur) === $prev[$path])) continue;
+            if ($cur !== '' && !in_array(md5($cur), (array)($prev[$path] ?? []), true)) continue;
             wp_update_post(['ID' => $page->ID, 'post_content' => $html]);
         }
         $done[] = '/' . $path . '/';
