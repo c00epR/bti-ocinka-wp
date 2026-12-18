@@ -114,21 +114,23 @@ function bti_crumbs($post): string {
 }
 
 function bti_hero(array $d, $post): string {
-    $box = '';
+    // Один блок без дублювання: заголовок → опис → вартість і термін → одна кнопка замовлення + телефон.
+    $stats = ''; $note = '';
     if ($d['price']) {
         $path = $d['path'];
         $note = str_starts_with($path, '/ocinka/') ? 'Реєстрація звіту у ФДМУ включена · оплата після отримання'
               : (str_starts_with($path, '/bti/tehpasport/') ? 'Внесення в ЄДЕССБ включено · оплата після отримання' : 'Оплата після отримання');
-        $term = $d['term'] ? '<div><small>Термін</small><b>' . esc_html($d['term']) . '</b></div>' : '';
-        $box = sprintf('<aside class="pricebox" aria-label="Вартість і термін"><div class="pb-row"><div><small>Вартість</small><strong>%s</strong></div>%s</div>
-<a class="btn btn-marker" href="#order">Замовити</a><p>%s</p></aside>', esc_html($d['price']), $term, esc_html($note));
+        $stats = '<dl class="hero-stats"><div><dt>Вартість</dt><dd class="hs-price">' . esc_html($d['price']) . '</dd></div>'
+               . ($d['term'] ? '<div><dt>Термін</dt><dd>' . esc_html($d['term']) . '</dd></div>' : '') . '</dl>';
     }
-    $side = '<div class="phero-side"><div class="sheet">' . bti_art($d['path'] ?? '') . '</div>' . $box . '</div>';
-    return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid"><div><h1>%s</h1>%s
-<div class="hero-cta"><a class="btn btn-primary" href="#order">Замовити</a><a class="btn btn-ghost" href="tel:%s">%s</a></div></div>%s</div></div></section>',
+    return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid"><div><h1>%s</h1>%s%s
+<div class="hero-cta"><a class="btn btn-marker" href="#order">Замовити</a><a class="btn btn-ghost" href="tel:%s">%s</a></div>%s</div><div class="phero-side"><div class="sheet">%s</div></div></div></div></section>',
         bti_crumbs($post), esc_html($d['h1']),
         $d['lead'] ? '<p class="lead">' . esc_html($d['lead']) . '</p>' : '',
-        esc_attr(bti_opt('phone_raw')), esc_html(bti_opt('phone')), $side);
+        $stats,
+        esc_attr(bti_opt('phone_raw')), esc_html(bti_opt('phone')),
+        $note ? '<p class="hero-note">' . esc_html($note) . '</p>' : '',
+        bti_art($d['path'] ?? ''));
 }
 
 function bti_related($post): string {
