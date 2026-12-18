@@ -207,6 +207,11 @@ function bti_migrate_data(array $new): array {
     $s = get_option('bti_settings', []);
     $old_desc = 'Технічний паспорт на квартиру, будинок, гараж, нежитлове приміщення від 1200 грн за 3 дні з виїздом інженера та внесенням в ЄДЕССБ. Оцінка майна для нотаріуса за 1 день. Київ і область.';
     if (is_array($s) && ($s['home_desc'] ?? '') === $old_desc) { $s['home_desc'] = bti_defaults()['home_desc']; update_option('bti_settings', $s); }
+    // Рейтинг Google — оновлюємо, якщо в налаштуваннях ще старі цифри
+    $s = get_option('bti_settings', []);
+    if (is_array($s) && ($s['rating_value'] ?? '') === '4.6' && ($s['rating_count'] ?? '') === '11') {
+        $s['rating_value'] = bti_defaults()['rating_value']; $s['rating_count'] = bti_defaults()['rating_count']; update_option('bti_settings', $s);
+    }
 
     flush_rewrite_rules(false);
     if (function_exists('bti_purge_cache')) bti_purge_cache();

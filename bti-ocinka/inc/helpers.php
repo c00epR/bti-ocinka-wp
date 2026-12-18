@@ -155,8 +155,8 @@ function bti_reviews_block(int $limit = 3, string $heading = 'Що кажуть 
             esc_attr($s), str_repeat('★', (int)$s), esc_html($t), esc_html(mb_substr($n, 0, 1)), esc_html($n));
     }
     $h = $heading !== '' ? '<h2' . ($hid ? ' id="' . esc_attr($hid) . '"' : '') . '>' . esc_html($heading) . '</h2>' : '<p>Усі відгуки — з нашої картки в Google, їх можна перевірити за посиланням.</p>';
-    return sprintf('<div class="sec-head">%s<a class="rating" href="%s" rel="noopener"><b>%s</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>%s відгуків у Google</small></div></a></div><div class="reviews">%s</div>',
-        $h, esc_url(bti_opt('maps_url')), esc_html(bti_opt('rating_value')), esc_html(bti_opt('rating_count')), $cards);
+    return sprintf('<div class="sec-head">%s<a class="rating" href="%s" rel="noopener"><b>%s</b><div><span class="stars" aria-hidden="true">★★★★★</span><small>%s у Google</small></div></a></div><div class="reviews">%s</div>',
+        $h, esc_url(bti_opt('maps_url')), esc_html(bti_opt('rating_value')), esc_html(bti_plural((int)bti_opt('rating_count'), 'відгук', 'відгуки', 'відгуків')), $cards);
 }
 
 function bti_map_block(): string {
@@ -197,4 +197,11 @@ function bti_svc_col(string $title, string $ico_path, array $ps, string $more_ur
     }
     return '<div class="svc-col"><div class="svc-head">' . bti_icon($ico_path) . '<h3>' . esc_html($title) . '</h3></div><ul class="svc-list">' . $rows . '</ul>'
          . ($more_url ? '<a class="svc-more" href="' . esc_url($more_url) . '">' . esc_html($more) . '</a>' : '') . '</div>';
+}
+
+/** 1 відгук, 2 відгуки, 5 відгуків */
+function bti_plural(int $n, string $one, string $few, string $many): string {
+    $m10 = $n % 10; $m100 = $n % 100;
+    $w = ($m10 === 1 && $m100 !== 11) ? $one : (($m10 >= 2 && $m10 <= 4 && ($m100 < 12 || $m100 > 14)) ? $few : $many);
+    return $n . ' ' . $w;
 }
