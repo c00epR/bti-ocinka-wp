@@ -332,3 +332,31 @@ section{padding:56px 0}
 .phero .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .phero .hero-cta .hero-note{margin:0;max-width:300px;line-height:1.4}
 .phero .lead:last-child{margin-bottom:0}
+
+/* ================= v1.12: наведення на посилання ================= */
+a{transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s}
+/* посилання в тексті: підкреслені, при наведенні — жовтий маркер */
+.tx-main a,.note a,.faq details p a,.post-meta a{color:var(--stamp);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:3px}
+.tx-main a:hover,.note a:hover,.faq details p a:hover,.post-meta a:hover{color:var(--ink);background:rgba(246,201,75,.45);text-decoration-color:var(--ink);text-decoration-thickness:2px}
+/* меню */
+nav.menu a:hover,.nav-phone:hover{color:var(--stamp);text-decoration:none}
+.dd-menu a{border-radius:6px;padding:4px 8px;margin:0 -8px}
+.dd-menu a:hover{color:var(--stamp);background:#EAF1FB;text-decoration:none}
+/* хлібні крихти, футер */
+.crumbs a:hover{color:var(--stamp);text-decoration:underline;text-underline-offset:3px}
+footer nav a:hover,footer a:hover{color:var(--stamp);text-decoration:underline;text-underline-offset:3px}
+.order .contacts a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--marker)}
+/* зміст сторінки */
+.tx-toc a:hover{color:var(--stamp);text-decoration:none}
+.tx-toc a:hover::before{background:var(--stamp);border-color:var(--stamp);color:#fff}
+/* картки та списки послуг */
+.card-link,.card-link-sm,.svc-col{transition:border-color .15s,box-shadow .15s,transform .15s}
+.card-link:hover,.card-link-sm:hover{border-color:var(--stamp);box-shadow:0 6px 18px rgba(18,48,63,.08);text-decoration:none;transform:translateY(-2px)}
+.card-link:hover h3,.card-link-sm:hover span{color:var(--stamp)}
+.svc-list a{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:8px}
+.svc-list a:hover{background:#EAF1FB;text-decoration:none}
+.svc-more:hover{text-decoration:underline;text-underline-offset:3px}
+.btn{transition:transform .12s,box-shadow .15s,background-color .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,48,63,.14)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){a,.btn,.card-link,.card-link-sm{transition:none}.btn:hover,.card-link:hover,.card-link-sm:hover{transform:none}}

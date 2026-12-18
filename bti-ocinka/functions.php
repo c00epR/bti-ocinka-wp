@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('BTI_VER', '1.11.2');
+define('BTI_VER', '1.12.0');
 // Кеш сторінок LiteSpeed: true — тимчасово вимкнено (поки сайт у роботі), false — увімкнено.
 define('BTI_NO_CACHE', true);
 define('BTI_DIR', get_template_directory());
