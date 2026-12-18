@@ -40,11 +40,15 @@ if ($d['kind'] === 'hub') $bti_text();
 
 /* ---------- послуги та міста ---------- */
 if (in_array($d['kind'], ['service', 'geo'], true)) {
-    if ($d['when']) {
-        echo bti_section('Коли потрібна', '<ul class="checks">' . implode('', array_map(fn($w) => '<li>' . esc_html($w) . '</li>', $d['when'])) . '</ul>');
-    }
     $docs = $d['docs'] ?: bti_docs_base();
-    echo bti_section('Які документи потрібні', '<ul class="docs">' . implode('', array_map(fn($w) => '<li>' . esc_html($w) . '</li>', $docs)) . '</ul>', 'sec-mist');
+    $docs_html = '<ul class="docs">' . implode('', array_map(fn($w) => '<li>' . esc_html($w) . '</li>', $docs)) . '</ul>';
+    if ($d['when']) {
+        // «коли потрібна» і документи — поруч, одним блоком
+        echo '<section class="sec sec-mist"><div class="wrap duo"><div><h2>Коли потрібна</h2><ul class="checks">' . implode('', array_map(fn($w) => '<li>' . esc_html($w) . '</li>', $d['when'])) . '</ul></div>'
+           . '<div><h2>Які документи потрібні</h2>' . $docs_html . '</div></div></section>';
+    } else {
+        echo bti_section('Які документи потрібні', $docs_html, 'sec-mist');
+    }
     echo bti_section('Як це відбувається', '<ol class="steps"><li class="step"><h3>Заявка</h3><p>Телефон, Telegram, Viber або форма. Передзвонимо за 15 хвилин і назвемо точну ціну.</p></li>
 <li class="step"><h3>Документи</h3><p>Надсилаєте фото документів у месенджер. Якщо потрібен виїзд — узгоджуємо час.</p></li>
 <li class="step"><h3>Готовий документ</h3><p>Забираєте в офісі або отримуєте Новою поштою. Оплата після отримання.</p></li></ol>');

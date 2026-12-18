@@ -15,6 +15,7 @@ $html = preg_replace_callback('/\{\{H\}\}(\/[^"#]*)/', function ($m) {
 $html = str_replace('{{T}}', BTI_URI . '/assets', $html);
 // швидкий розрахунок техпаспорта і прайс — з тих самих полів, що й сторінки послуг
 $html = str_replace(['{{HERO_CALC}}', '{{SERVICES_PANELS}}'], [bti_home_hero_calc(), bti_home_services()], $html);
+$html = str_replace(['{{ART_FLAT}}', '{{ICO_FLAT}}', '{{ICO_DOC}}', '{{ICO_HOUSE}}', '{{ICO_LAND}}'], [bti_art('bti/tehpasport'), bti_icon('kvartyr'), bti_icon('doc'), bti_icon('budynok'), bti_icon('adres')], $html);
 // відгуки — з налаштувань
 $html = preg_replace('#(<section id="reviews"[^>]*>\s*<div class="wrap">).*?(</div>\s*</section>)#s',
     '$1' . bti_reviews_block(3, 'Що кажуть клієнти', 'rev-h') . '<p style="margin-top:22px"><a href="' . esc_url(bti_url('vidhuky')) . '">Усі відгуки →</a></p>$2', $html, 1);

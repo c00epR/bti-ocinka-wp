@@ -211,7 +211,7 @@ h3{font-weight:600}
 }
 
 /* головна: послуги трьома колонками замість довгих таблиць */
-.svc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.svc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .svc-col{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px 22px 18px}
 .svc-head{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
 .svc-head .ico{flex:none;width:46px;height:46px;border-radius:10px;background:var(--stamp);color:#fff;display:grid;place-items:center}
@@ -222,3 +222,41 @@ h3{font-weight:600}
 .svc-list b{flex:none;font-family:var(--font-head);font-weight:600;white-space:nowrap}
 .svc-more{display:inline-block;margin-top:14px;font-weight:600;font-size:15px}
 @media (max-width:980px){.svc-cols{grid-template-columns:1fr}}
+
+/* ================= v1.6: щільніші відступи, менше порожнечі ================= */
+section{padding:56px 0}
+.sec{padding:38px 0}
+.phero{padding:26px 0 30px}
+.hero{padding:52px 0 56px}
+.order{padding:60px 0}
+.band{padding:0}
+.sec h2{margin-bottom:20px}
+.sec-head{margin-bottom:30px}
+.tx-row{padding:22px 0}
+.phero + .sec{padding-top:18px}
+/* два білих блоки поспіль — без подвійного відступу */
+.sec:not(.sec-mist) + .sec:not(.sec-mist){padding-top:6px}
+#compare{padding-top:0}
+
+/* «коли потрібна» + документи поруч */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.duo .checks,.duo .docs{grid-template-columns:1fr}
+.duo .checks{gap:14px}
+
+/* питання-відповіді — на всю ширину, двома колонками */
+.faq{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+
+/* головна: що входить у техпаспорт */
+.passport-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.sheet-lg{padding:26px 28px}
+.passport .lead{margin:14px 0 22px;max-width:none}
+.feat{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:16px}
+.feat li{display:flex;gap:16px;align-items:flex-start}
+.feat .ico{flex:none;width:44px;height:44px;border-radius:10px;background:#EAF1FB;color:var(--stamp);display:grid;place-items:center}
+.feat b{display:block;font-family:var(--font-head);font-weight:600;font-size:17px}
+.feat span{color:var(--ink-2);font-size:15.5px}
+@media (max-width:980px){
+  section{padding:40px 0}.sec{padding:30px 0}
+  .duo,.faq,.passport-grid{grid-template-columns:1fr}
+  .passport .sheet{display:block}
+}
