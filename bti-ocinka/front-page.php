@@ -15,7 +15,7 @@ $html = preg_replace_callback('/\{\{H\}\}(\/[^"#]*)/', function ($m) {
 $html = str_replace('{{T}}', BTI_URI . '/assets', $html);
 // швидкий розрахунок техпаспорта і прайс — з тих самих полів, що й сторінки послуг
 $html = str_replace(['{{HERO_CALC}}', '{{SERVICES_PANELS}}'], [bti_home_hero_calc(), bti_home_services()], $html);
-$html = str_replace(['{{ART_FLAT}}', '{{ICO_FLAT}}', '{{ICO_DOC}}', '{{ICO_HOUSE}}', '{{ICO_LAND}}'], [bti_art('bti/tehpasport'), bti_icon('kvartyr'), bti_icon('doc'), bti_icon('budynok'), bti_icon('adres')], $html);
+$html = str_replace(['{{ART_FLAT}}', '{{ICO_FLAT}}', '{{ICO_DOC}}', '{{ICO_HOUSE}}', '{{ICO_LAND}}'], [bti_art('home'), bti_icon('kvartyr'), bti_icon('doc'), bti_icon('budynok'), bti_icon('adres')], $html);
 // відгуки — з налаштувань
 $html = preg_replace('#(<section id="reviews"[^>]*>\s*<div class="wrap">).*?(</div>\s*</section>)#s',
     '$1' . bti_reviews_block(3, 'Що кажуть клієнти', 'rev-h') . '<p style="margin-top:22px"><a href="' . esc_url(bti_url('vidhuky')) . '">Усі відгуки →</a></p>$2', $html, 1);
@@ -54,16 +54,7 @@ function bti_home_hero_calc(): string {
 
 function bti_home_services(): string {
     $grp = bti_bti_groups();
-    $col = function (string $title, string $ico_path, array $ps, string $more_url, string $more) {
-        $rows = '';
-        foreach ($ps as $p) {
-            $x = bti_data($p);
-            if (!$x['price']) continue;
-            $rows .= sprintf('<li><a href="%s"><span>%s</span><b>%s</b></a></li>', esc_url(get_permalink($p)), esc_html($x['h1']), esc_html($x['price']));
-        }
-        return '<div class="svc-col"><div class="svc-head">' . bti_icon($ico_path) . '<h3>' . esc_html($title) . '</h3></div><ul class="svc-list">' . $rows . '</ul>'
-             . '<a class="svc-more" href="' . esc_url($more_url) . '">' . esc_html($more) . '</a></div>';
-    };
+    $col = 'bti_svc_col';
     $bti = '<div class="panel" id="p-bti"><div class="svc-cols">'
          . $col('Технічний паспорт', 'bti/tehpasport', bti_children(bti_page('bti/tehpasport')), bti_url('bti/tehpasport'), 'Усе про техпаспорти')
          . $col('Довідки та висновки', 'bti/dovidka', $grp['dovidky'], bti_url('bti'), 'Усі послуги БТІ')

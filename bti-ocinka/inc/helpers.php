@@ -185,3 +185,16 @@ function bti_price_rows(array $posts): string {
 function bti_price_table(array $posts, string $caption): string {
     return '<table class="pricetable"><caption class="vh">' . esc_html($caption) . '</caption><thead><tr><th scope="col">Послуга</th><th scope="col">Термін</th><th scope="col">Вартість</th></tr></thead><tbody>' . bti_price_rows($posts) . '</tbody></table>';
 }
+
+/** Колонка «розділ + послуги з цінами» (головна, сторінка цін) */
+function bti_svc_col(string $title, string $ico_path, array $ps, string $more_url = '', string $more = '', bool $terms = false): string {
+    $rows = '';
+    foreach ($ps as $p) {
+        $x = bti_data($p);
+        if (!$x['price']) continue;
+        $term = ($terms && $x['term']) ? '<small>' . esc_html($x['term']) . '</small>' : '';
+        $rows .= sprintf('<li><a href="%s"><span>%s%s</span><b>%s</b></a></li>', esc_url(get_permalink($p)), esc_html($x['h1']), $term, esc_html($x['price']));
+    }
+    return '<div class="svc-col"><div class="svc-head">' . bti_icon($ico_path) . '<h3>' . esc_html($title) . '</h3></div><ul class="svc-list">' . $rows . '</ul>'
+         . ($more_url ? '<a class="svc-more" href="' . esc_url($more_url) . '">' . esc_html($more) . '</a>' : '') . '</div>';
+}

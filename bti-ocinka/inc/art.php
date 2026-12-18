@@ -52,6 +52,12 @@ function bti_dim(float $a, float $b, float $at, string $txt, bool $vert = false)
 
 /** Креслення для шапки сторінки */
 function bti_art(string $path): string {
+    // окремий малюнок для кожної сторінки: assets/art/<адреса>.svg; якщо його немає — малюнок за типом об'єкта
+    $key = str_replace('/', '__', trim($path, '/'));
+    if ($key !== '' && preg_match('/^[a-z0-9_\-]+$/', $key)) {
+        $f = BTI_DIR . '/assets/art/' . $key . '.svg';
+        if (is_file($f)) return (string)file_get_contents($f);
+    }
     $type = bti_art_type($path);
     if (in_array($type, ['garage', 'office'], true)) $type = 'flat';
     if (in_array($type, ['build'], true)) $type = 'house';

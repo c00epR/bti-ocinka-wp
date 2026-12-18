@@ -18,7 +18,7 @@ $bti_text = function () use ($post) {
     if (trim($post->post_content) === '') return;
     echo '<section class="sec"><div class="wrap content">'; the_content(); echo '</div></section>';
 };
-if ($d['kind'] !== 'hub') $bti_text();   // у розділах спершу картки послуг, текст — після них
+if ($d['kind'] !== 'hub' && $path !== 'tsiny') $bti_text();   // у розділах спершу картки послуг, текст — після них
 
 /* ---------- розділи ---------- */
 if ($d['kind'] === 'hub') {
@@ -59,10 +59,14 @@ if (in_array($d['kind'], ['service', 'geo'], true)) {
 switch ($path) {
     case 'tsiny':
         $grp = bti_bti_groups();
-        echo bti_section('Технічний паспорт', bti_price_table(bti_children(bti_page('bti/tehpasport')), 'Ціни на технічний паспорт'));
-        echo bti_section('Довідки та висновки БТІ', bti_price_table($grp['dovidky'], 'Ціни на довідки та висновки БТІ'), 'sec-mist');
-        echo bti_section('Будівництво, введення в експлуатацію, реєстрація', bti_price_table($grp['budivnytstvo'], 'Ціни на супровід будівництва та реєстрацію'));
-        echo bti_section('Експертна оцінка майна', bti_price_table(array_filter(bti_children(bti_page('ocinka')), fn($p) => !bti_is_intent($p)), 'Ціни на оцінку майна'), 'sec-mist');
+        $oc  = array_filter(bti_children(bti_page('ocinka')), fn($p) => !bti_is_intent($p));
+        echo '<section class="sec"><div class="wrap"><div class="svc-cols svc-cols-2">'
+           . bti_svc_col('Технічний паспорт', 'bti/tehpasport', bti_children(bti_page('bti/tehpasport')), bti_url('bti/tehpasport'), 'Усе про техпаспорти', true)
+           . bti_svc_col('Експертна оцінка майна', 'ocinka/avto', $oc, bti_url('ocinka'), 'Усе про оцінку', true)
+           . bti_svc_col('Довідки та висновки БТІ', 'bti/dovidka', $grp['dovidky'], bti_url('bti'), 'Усі послуги БТІ', true)
+           . bti_svc_col('Будівництво, введення в експлуатацію, реєстрація', 'bti/vvedennya', $grp['budivnytstvo'], bti_url('bti/vvedennya-v-ekspluatatsiyu'), 'Введення в експлуатацію під ключ', true)
+           . '</div></div></section>';
+        $bti_text();
         break;
 
     case 'kalkulyator-podatkiv':
@@ -72,17 +76,19 @@ switch ($path) {
 
     case 'dokumenty':
         $o = '';
-        foreach (['ocinka', 'bti'] as $root) {
-            $walk = function ($parent) use (&$walk, &$o) {
+        foreach (['bti' => 'Послуги БТІ', 'ocinka' => 'Оцінка майна'] as $root => $title) {
+            $items = '';
+            $walk = function ($parent) use (&$walk, &$items) {
                 foreach (bti_children($parent) as $p) {
                     $x = bti_data($p);
                     if ($x['kind'] === 'service') {
-                        $o .= '<details><summary>' . esc_html($x['h1']) . '</summary><ul class="docs">' . implode('', array_map(fn($w) => '<li>' . esc_html($w) . '</li>', $x['docs'] ?: bti_docs_base())) . '</ul><p><a href="' . esc_url(get_permalink($p)) . '">Докладніше про послугу →</a></p></details>';
+                        $items .= '<details><summary>' . esc_html($x['h1']) . '</summary><ul class="docs">' . implode('', array_map(fn($w) => '<li>' . esc_html($w) . '</li>', $x['docs'] ?: bti_docs_base())) . '</ul><p><a href="' . esc_url(get_permalink($p)) . '">Докладніше про послугу</a></p></details>';
                     }
                     $walk($p);
                 }
             };
             $walk(bti_page($root));
+            $o .= '<h3 class="grp-h">' . bti_icon($root === 'bti' ? 'bti/tehpasport' : 'ocinka/x') . esc_html($title) . '</h3><div class="faq">' . $items . '</div>';
         }
         echo bti_section('По кожній послузі', $o);
         break;
