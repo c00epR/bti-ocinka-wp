@@ -220,15 +220,55 @@ add_action('template_redirect', function () {
     if (isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 301); exit; }
 }, 1);
 
-/** SEO-тексти з data/content/*.html — лише у сторінки, де текст у редакторі ще порожній */
+/**
+ * SEO-тексти з data/content/*.html.
+ * Сторінка: текст ставиться, якщо в редакторі порожньо або там наш попередній текст
+ * без змін (хеші в data/content-prev.json). Правки клієнта не чіпаємо.
+ * Стаття блогу (blog__slug): чернетка-заглушка отримує текст і публікується.
+ */
 function bti_apply_content(): array {
     $done = [];
+    $prev = json_decode((string)@file_get_contents(BTI_DIR . '/data/content-prev.json'), true) ?: [];
     foreach (glob(BTI_DIR . '/data/content/*.html') ?: [] as $f) {
         $path = str_replace('__', '/', basename($f, '.html'));
-        $page = get_page_by_path($path, OBJECT, 'page');
-        if (!$page || trim($page->post_content) !== '') continue;
-        wp_update_post(['ID' => $page->ID, 'post_content' => file_get_contents($f)]);
+        $html = trim((string)file_get_contents($f));
+        if (strpos($path, 'blog/') === 0) {
+            $post = get_posts(['name' => substr($path, 5), 'post_type' => 'post', 'post_status' => ['draft', 'publish', 'pending'], 'numberposts' => 1])[0] ?? null;
+            if (!$post) continue;
+            $cur = trim($post->post_content);
+            $stub = $cur === '' || mb_strpos($cur, 'Чернетка') !== false || (isset($prev[$path]) && md5($cur) === $prev[$path]);
+            if (!$stub || $cur === $html) continue;
+            $upd = ['ID' => $post->ID, 'post_content' => $html];
+            if ($post->post_status === 'draft') { $upd['post_status'] = 'publish'; $upd['post_date'] = current_time('mysql'); $upd['post_date_gmt'] = current_time('mysql', true); }
+            wp_update_post($upd);
+            bti_article_meta($post->ID, '/' . $path . '/');
+        } else {
+            $page = get_page_by_path($path, OBJECT, 'page');
+            if (!$page) continue;
+            $cur = trim($page->post_content);
+            if ($cur === $html) continue;
+            if ($cur !== '' && !(isset($prev[$path]) && md5($cur) === $prev[$path])) continue;
+            wp_update_post(['ID' => $page->ID, 'post_content' => $html]);
+        }
         $done[] = '/' . $path . '/';
     }
     return $done;
+}
+
+/** lead/desc статті з pages.json, якщо в мета ще значення-заглушка з попередньої версії */
+function bti_article_meta(int $id, string $url): void {
+    static $new = null, $old = null;
+    if ($new === null) {
+        foreach ([['pages.json', &$new], ['pages-v1.json', &$old]] as [$file, &$dst]) {
+            $dst = [];
+            $j = json_decode((string)@file_get_contents(BTI_DIR . '/data/' . $file), true) ?: [];
+            foreach ($j['pages'] ?? [] as $p) $dst[$p['url']] = $p;
+        }
+    }
+    if (empty($new[$url])) return;
+    foreach (['lead', 'desc'] as $k) {
+        $cur = bti_norm((string)get_post_meta($id, '_bti_' . $k, true));
+        $was = bti_norm((string)($old[$url][$k] ?? ''));
+        if ($cur === '' || $cur === $was || mb_strpos($cur, 'Чернетка') !== false) update_post_meta($id, '_bti_' . $k, (string)$new[$url][$k]);
+    }
 }
