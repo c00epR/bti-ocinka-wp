@@ -38,13 +38,7 @@ function bti_run_import(bool $fill_empty = false): array {
     foreach ($data['pages'] as $p) {
         $is_post = $p['kind'] === 'article';
         $slug    = basename(rtrim($p['url'], '/'));
-        $meta = [
-            'kind' => $p['kind'], 'h1' => $p['h1'], 'title' => $p['title'], 'desc' => $p['desc'], 'lead' => $p['lead'] ?? '',
-            'price' => $p['price'] ?? '', 'term' => $p['term'] ?? '',
-            'when' => implode("\n", $p['when'] ?? []), 'docs' => implode("\n", $p['docs'] ?? []),
-            'faq' => implode("\n\n", array_map(fn($f) => $f[0] . "\n" . $f[1], $p['faq'] ?? [])),
-            'kw' => implode(', ', $p['kw'] ?? []),
-        ];
+        $meta = bti_page_meta($p);
 
         if ($is_post) {
             $existing = get_posts(['name' => $slug, 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1]);
@@ -111,5 +105,115 @@ function bti_run_import(bool $fill_empty = false): array {
 
     flush_rewrite_rules();
     update_option('bti_imported', time());
+    update_option('bti_data_version', (int)($data['version'] ?? 1));
+    update_option('bti_redirects', $data['redirects'] ?? []);
     return $res;
 }
+
+
+/** Поля сторінки у вигляді, в якому вони лежать у post meta */
+function bti_page_meta(array $p): array {
+    return [
+        'kind' => $p['kind'], 'h1' => $p['h1'], 'title' => $p['title'], 'desc' => $p['desc'], 'lead' => $p['lead'] ?? '',
+        'price' => $p['price'] ?? '', 'term' => $p['term'] ?? '',
+        'when' => implode("\n", $p['when'] ?? []), 'docs' => implode("\n", $p['docs'] ?? []),
+        'faq' => implode("\n\n", array_map(fn($f) => $f[0] . "\n" . $f[1], $p['faq'] ?? [])),
+        'kw' => implode(', ', $p['kw'] ?? []),
+    ];
+}
+
+/* =====================================================================
+ * Оновлення даних на вже працюючому сайті (нова версія data/pages.json).
+ * Запускається один раз після деплою, коли version у pages.json більша
+ * за збережену. Поле оновлюється, лише якщо в адмінці воно не змінювалось
+ * (дорівнює значенню з попередньої версії, data/pages-v1.json) — правки
+ * клієнта не затираються. Прибрані сторінки йдуть у кошик з 301-редиректом.
+ * ===================================================================== */
+add_action('init', function () {
+    if (!get_option('bti_imported')) return;
+    $file = BTI_DIR . '/data/pages.json';
+    if (!is_readable($file)) return;
+    $head = json_decode(file_get_contents($file), true);
+    $ver = (int)($head['version'] ?? 1);
+    if ($ver <= (int)get_option('bti_data_version', 1)) return;
+    if (get_transient('bti_migrating')) return;
+    set_transient('bti_migrating', 1, 120);
+    $log = bti_migrate_data($head);
+    update_option('bti_migration_log', ['time' => time(), 'version' => $ver] + $log, false);
+    update_option('bti_data_version', $ver);
+    delete_transient('bti_migrating');
+}, 20);
+
+function bti_norm(string $v): string { return trim(str_replace("\r\n", "\n", $v)); }
+
+function bti_migrate_data(array $new): array {
+    $log = ['updated' => [], 'kept' => [], 'created' => [], 'trashed' => []];
+    $prev_file = BTI_DIR . '/data/pages-v1.json';
+    $prev = is_readable($prev_file) ? json_decode(file_get_contents($prev_file), true) : ['pages' => []];
+    $old = [];
+    foreach ($prev['pages'] as $p) $old[$p['url']] = $p;
+
+    foreach ($new['pages'] as $p) {
+        if ($p['kind'] === 'article') continue;
+        $o = $old[$p['url']] ?? null;
+        $page = get_page_by_path(trim($p['url'], '/'), OBJECT, 'page');
+        if (!$page) {
+            if ($o) continue;   // сторінку видалили в адмінці навмисно — не відновлюємо
+            $parent = $p['parent'] ? get_page_by_path(trim($p['parent'], '/'), OBJECT, 'page') : null;
+            $id = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $p['h1'],
+                'post_name' => basename(rtrim($p['url'], '/')), 'post_parent' => $parent ? $parent->ID : 0,
+                'menu_order' => $p['order'], 'post_content' => '', 'comment_status' => 'closed']);
+            if ($id && !is_wp_error($id)) {
+                foreach (bti_page_meta($p) as $k => $v) if ($v !== '') update_post_meta($id, '_bti_' . $k, $v);
+                $log['created'][] = $p['url'];
+            }
+            continue;
+        }
+        $nm = bti_page_meta($p);
+        $om = $o ? bti_page_meta($o) : [];
+        foreach ($nm as $k => $v) {
+            $cur = bti_norm((string)get_post_meta($page->ID, '_bti_' . $k, true));
+            if ($cur === bti_norm($v)) continue;
+            if ($cur === '' || ($o && $cur === bti_norm($om[$k]))) {
+                update_post_meta($page->ID, '_bti_' . $k, $v);
+                $log['updated'][] = $p['url'] . ' ' . $k;
+            } else {
+                $log['kept'][] = $p['url'] . ' ' . $k;   // змінено в адмінці — лишаємо як є
+            }
+        }
+        $upd = ['ID' => $page->ID];
+        if ($o && $page->post_title === $o['h1'] && $p['h1'] !== $o['h1']) $upd['post_title'] = $p['h1'];
+        if ((int)$page->menu_order !== (int)$p['order'] && (!$o || (int)$page->menu_order === (int)$o['order'])) $upd['menu_order'] = $p['order'];
+        if (count($upd) > 1) wp_update_post($upd);
+    }
+
+    foreach ($new['redirects'] ?? [] as $from => $to) {
+        $is_post = str_starts_with($from, '/blog/');
+        $obj = $is_post
+            ? (get_posts(['name' => basename(rtrim($from, '/')), 'post_type' => 'post', 'post_status' => ['draft', 'publish'], 'numberposts' => 1])[0] ?? null)
+            : get_page_by_path(trim($from, '/'), OBJECT, 'page');
+        if ($obj && in_array($obj->post_status, ['publish', 'draft'], true)) {
+            wp_trash_post($obj->ID);
+            $log['trashed'][] = $from;
+        }
+    }
+    update_option('bti_redirects', $new['redirects'] ?? []);
+
+    // Опис головної для Google — якщо не змінювали в «Сайт БТІ»
+    $s = get_option('bti_settings', []);
+    $old_desc = 'Технічний паспорт на квартиру, будинок, гараж, нежитлове приміщення від 1200 грн за 3 дні з виїздом інженера та внесенням в ЄДЕССБ. Оцінка майна для нотаріуса за 1 день. Київ і область.';
+    if (is_array($s) && ($s['home_desc'] ?? '') === $old_desc) { $s['home_desc'] = bti_defaults()['home_desc']; update_option('bti_settings', $s); }
+
+    flush_rewrite_rules(false);
+    if (function_exists('bti_purge_cache')) bti_purge_cache();
+    return $log;
+}
+
+/* 301 з прибраних сторінок на найближчі актуальні */
+add_action('template_redirect', function () {
+    if (!is_404()) return;
+    $map = get_option('bti_redirects', []);
+    if (!$map) return;
+    $path = trailingslashit(wp_parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
+    if (isset($map[$path])) { wp_safe_redirect(home_url($map[$path]), 301); exit; }
+}, 1);

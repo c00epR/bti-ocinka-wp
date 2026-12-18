@@ -116,8 +116,12 @@ function bti_crumbs($post): string {
 function bti_hero(array $d, $post): string {
     $box = '';
     if ($d['price']) {
-        $box = sprintf('<aside class="pricebox" aria-label="Вартість і термін"><small>Вартість</small><strong>%s</strong><small>Термін</small><b>%s</b>
-<a class="btn btn-marker" href="#order">Замовити</a><p>Реєстрація у ФДМУ/ЄДЕССБ включена · оплата після отримання</p></aside>', esc_html($d['price']), esc_html($d['term']));
+        $path = $d['path'];
+        $note = str_starts_with($path, '/ocinka/') ? 'Реєстрація звіту у ФДМУ включена · оплата після отримання'
+              : (str_starts_with($path, '/bti/tehpasport/') ? 'Внесення в ЄДЕССБ включено · оплата після отримання' : 'Оплата після отримання');
+        $term = $d['term'] ? '<small>Термін</small><b>' . esc_html($d['term']) . '</b>' : '';
+        $box = sprintf('<aside class="pricebox" aria-label="Вартість і термін"><small>Вартість</small><strong>%s</strong>%s
+<a class="btn btn-marker" href="#order">Замовити</a><p>%s</p></aside>', esc_html($d['price']), $term, esc_html($note));
     }
     return sprintf('<section class="phero"><div class="wrap">%s<div class="phero-grid%s"><div><h1>%s</h1>%s
 <div class="hero-cta"><a class="btn btn-primary" href="#order">Замовити</a><a class="btn btn-ghost" href="tel:%s">%s</a></div></div>%s</div></div></section>',
@@ -166,3 +170,17 @@ function bti_map_block(): string {
 }
 
 function bti_img(string $file): string { return esc_url(BTI_URI . '/assets/img/' . $file); }
+
+/** Рядки прайсу (послуга — термін — ціна) */
+function bti_price_rows(array $posts): string {
+    $rows = '';
+    foreach ($posts as $p) {
+        $x = bti_data($p);
+        if ($x['kind'] !== 'service' || !$x['price']) continue;
+        $rows .= sprintf('<tr><td><a href="%s">%s</a></td><td>%s</td><td><b>%s</b></td></tr>', esc_url(get_permalink($p)), esc_html($x['h1']), esc_html($x['term']), esc_html($x['price']));
+    }
+    return $rows;
+}
+function bti_price_table(array $posts, string $caption): string {
+    return '<table class="pricetable"><caption class="vh">' . esc_html($caption) . '</caption><thead><tr><th scope="col">Послуга</th><th scope="col">Термін</th><th scope="col">Вартість</th></tr></thead><tbody>' . bti_price_rows($posts) . '</tbody></table>';
+}

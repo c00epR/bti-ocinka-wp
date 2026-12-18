@@ -27,7 +27,7 @@ function bti_defaults(): array {
         'tg_token'     => '',
         'tg_chat'      => '',
         'home_title'   => 'Техпаспорт БТІ в Києві за 3 дні — виїзд інженера, ЄДЕССБ | Оцінка майна',
-        'home_desc'    => 'Технічний паспорт на квартиру, будинок, гараж, нежитлове приміщення від 1200 грн за 3 дні з виїздом інженера та внесенням в ЄДЕССБ. Оцінка майна для нотаріуса за 1 день. Київ і область.',
+        'home_desc'    => 'Технічний паспорт на квартиру, гараж — 2500 грн, на будинок — від 10 000 грн, з виїздом інженера та внесенням в ЄДЕССБ. Довідки БТІ, введення в експлуатацію, узаконення. Оцінка майна. Київ і область.',
     ];
 }
 
@@ -79,4 +79,15 @@ function bti_docs_base(): array {
         'Технічний паспорт (якщо є, навіть старий)',
         'Паспорт та ІПН власника',
     ];
+}
+
+/** Групи послуг БТІ (діти сторінки /bti/, крім техпаспортів) — для меню, розділу й цін */
+function bti_bti_groups(): array {
+    $build = ['skhema-namiriv-zabudovy', 'povidomlennya-pro-pochatok-robit', 'povidomlennya-pro-hotovnist', 'vvedennya-v-ekspluatatsiyu', 'uzakonennya-samobudu', 'otrymannya-adresy', 'reiestratsiia-prava-vlasnosti'];
+    $g = ['dovidky' => [], 'budivnytstvo' => []];
+    foreach (bti_children(bti_page('bti')) as $p) {
+        if ($p->post_name === 'tehpasport') continue;
+        $g[in_array($p->post_name, $build, true) ? 'budivnytstvo' : 'dovidky'][] = $p;
+    }
+    return $g;
 }

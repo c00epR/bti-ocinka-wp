@@ -24,6 +24,11 @@ if ($d['kind'] === 'hub') {
     if ($path === 'ocinka') {
         echo bti_section('Що оцінюємо', bti_cards(array_filter($kids, fn($p) => !bti_is_intent($p))));
         echo bti_section('Для чого потрібна оцінка', bti_cards(array_filter($kids, 'bti_is_intent')), 'sec-mist');
+    } elseif ($path === 'bti') {
+        $grp = bti_bti_groups();
+        echo bti_section('Технічний паспорт', bti_cards(bti_children(bti_page('bti/tehpasport'))));
+        echo bti_section('Довідки та висновки', bti_cards($grp['dovidky']), 'sec-mist');
+        echo bti_section('Будівництво, введення в експлуатацію, реєстрація', bti_cards($grp['budivnytstvo']));
     } elseif ($kids) {
         echo bti_section($path === 'kyivska-oblast' ? 'Міста' : 'Послуги', bti_cards($kids));
     }
@@ -45,22 +50,11 @@ if (in_array($d['kind'], ['service', 'geo'], true)) {
 /* ---------- окремі сторінки ---------- */
 switch ($path) {
     case 'tsiny':
-        $table = function (string $root, string $cap): string {
-            $rows = '';
-            $walk = function ($parent) use (&$walk, &$rows) {
-                foreach (bti_children($parent) as $p) {
-                    $x = bti_data($p);
-                    if ($x['kind'] === 'service' && $x['price']) {
-                        $rows .= sprintf('<tr><td><a href="%s">%s</a></td><td>%s</td><td><b>%s</b></td></tr>', esc_url(get_permalink($p)), esc_html($x['h1']), esc_html($x['term']), esc_html($x['price']));
-                    }
-                    $walk($p);
-                }
-            };
-            $walk(bti_page($root));
-            return '<table class="pricetable"><caption class="vh">' . esc_html($cap) . '</caption><thead><tr><th scope="col">Послуга</th><th scope="col">Термін</th><th scope="col">Вартість</th></tr></thead><tbody>' . $rows . '</tbody></table>';
-        };
-        echo bti_section('Оцінка майна', $table('ocinka', 'Ціни на оцінку майна'));
-        echo bti_section('Послуги БТІ', $table('bti', 'Ціни на послуги БТІ'), 'sec-mist');
+        $grp = bti_bti_groups();
+        echo bti_section('Технічний паспорт', bti_price_table(bti_children(bti_page('bti/tehpasport')), 'Ціни на технічний паспорт'));
+        echo bti_section('Довідки та висновки БТІ', bti_price_table($grp['dovidky'], 'Ціни на довідки та висновки БТІ'), 'sec-mist');
+        echo bti_section('Будівництво, введення в експлуатацію, реєстрація', bti_price_table($grp['budivnytstvo'], 'Ціни на супровід будівництва та реєстрацію'));
+        echo bti_section('Експертна оцінка майна', bti_price_table(array_filter(bti_children(bti_page('ocinka')), fn($p) => !bti_is_intent($p)), 'Ціни на оцінку майна'), 'sec-mist');
         break;
 
     case 'kalkulyator-podatkiv':
