@@ -337,7 +337,8 @@ section{padding:56px 0}
 a{transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s}
 /* посилання в тексті: підкреслені, при наведенні — жовтий маркер */
 .tx-main a,.note a,.faq details p a,.post-meta a{color:var(--stamp);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:3px}
-.tx-main a:hover,.note a:hover,.faq details p a:hover,.post-meta a:hover{color:var(--ink);background:rgba(246,201,75,.45);text-decoration-color:var(--ink);text-decoration-thickness:2px}
+.tx-main a,.note a,.faq details p a,.post-meta a{text-decoration-color:rgba(31,95,191,.4)}
+.tx-main a:hover,.note a:hover,.faq details p a:hover,.post-meta a:hover{color:#16468F;background:none;text-decoration-color:currentColor}
 /* меню */
 nav.menu a:hover,.nav-phone:hover{color:var(--stamp);text-decoration:none}
 .dd-menu a{border-radius:6px;padding:4px 8px;margin:0 -8px}
@@ -360,3 +361,16 @@ footer nav a:hover,footer a:hover{color:var(--stamp);text-decoration:underline;t
 .btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,48,63,.14)}
 a:focus-visible,.btn:focus-visible{outline:2px solid var(--stamp);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){a,.btn,.card-link,.card-link-sm{transition:none}.btn:hover,.card-link:hover,.card-link-sm:hover{transform:none}}
+
+/* ================= v1.13: меню послуг — помітні заголовки розділів ================= */
+.dd-menu .dd-title{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:650;font-size:17px;line-height:1.25;color:var(--ink);margin:0 0 10px;padding:0 0 12px;border-bottom:2px solid var(--ink);border-radius:0}
+.dd-menu .dd-title .ico{flex:none;width:36px;height:36px;border-radius:9px;background:var(--stamp);color:#fff;display:grid;place-items:center}
+.dd-menu .dd-title:hover{background:none;color:var(--stamp)}
+.dd-menu a:not(.dd-title){font-size:14px;padding:5px 8px}
+@media (min-width:981px){.dd-menu{gap:28px 32px;padding:26px 30px 28px}}
+
+/* головна: кнопки в шапці ведуть до розділів, замовлення — у блоці розрахунку */
+/* плаваюча кнопка дзвінка: на телефоні — кругла, щоб не перекривала текст */
+.fab{display:inline-flex;align-items:center;gap:8px}
+.fab svg{flex:none}
+@media (max-width:700px){.fab{right:14px;bottom:14px;width:56px;height:56px;padding:0;border-radius:50%;justify-content:center}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}

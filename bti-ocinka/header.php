@@ -17,7 +17,7 @@
 $brand = bti_opt('brand');
 $cur   = trailingslashit(wp_make_link_relative(home_url(add_query_arg([], $GLOBALS['wp']->request ?? ''))));
 $col = function (string $title, string $path, array $items): string {
-    $o = '<div><a class="dd-title" href="' . esc_url(bti_url($path)) . '">' . esc_html($title) . '</a>';
+    $o = '<div><a class="dd-title" href="' . esc_url(bti_url($path)) . '">' . bti_icon(['Техпаспорт' => 'kvartyr', 'Довідки та висновки' => 'dovidka', 'Будівництво та реєстрація' => 'budynok', 'Оцінка майна' => 'zemel'][$title] ?? $path) . '<span>' . esc_html($title) . '</span></a>';
     foreach ($items as $p) $o .= '<a href="' . esc_url(get_permalink($p)) . '">' . esc_html(bti_data($p)['h1']) . '</a>';
     return $o . '</div>';
 };

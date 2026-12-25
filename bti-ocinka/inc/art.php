@@ -15,7 +15,7 @@ function bti_art_type(string $path): string {
         'land'   => ['zemel', 'zemli', 'skhema-namiriv', 'vidsutnist-zabudov', 'adres'],
         'office' => ['komerts', 'nezhytlov', 'bahatokvartyr'],
         'build'  => ['nezaversh', 'pochatok-robit', 'hotovn', 'znyshch'],
-        'house'  => ['rozluchenn', 'budynok', 'budynku', 'dach', 'vvedennya', 'uzakonennya', 'podil', 'obiednan', 'kyivska-oblast'],
+        'house'  => ['amnist', 'prybudov', 'rekonstr', 'sadovoho', 'rozluchenn', 'budynok', 'budynku', 'dach', 'vvedennya', 'uzakonennya', 'podil', 'obiednan', 'kyivska-oblast'],
         'flat'   => ['kvartyr', 'kimnaty', 'tehpasport'],
     ];
     foreach ($map as $type => $keys) foreach ($keys as $k) if (strpos($p, $k) !== false) return $type;

@@ -37,7 +37,7 @@ $company = [['pro-nas', 'Про нас'], ['sertyfikaty', 'Сертифікат�
 </div>
 <div class="wrap footer-bottom"><span>© <?php echo esc_html(wp_date('Y') . ' ' . $brand); ?> · <a href="<?php echo esc_url(bti_url('privacy')); ?>">Політика конфіденційності</a> · <a href="<?php echo esc_url(bti_opt('maps_url')); ?>" rel="noopener">Ми на Google Картах</a></span></div>
 </footer>
-<a class="btn btn-primary fab" href="tel:<?php echo $ph; ?>">Зателефонувати</a>
+<a class="btn btn-primary fab" href="tel:<?php echo $ph; ?>" aria-label="Зателефонувати"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Зателефонувати</span></a>
 <?php wp_footer(); ?>
 </body>
 </html>

@@ -87,7 +87,7 @@ function bti_docs_base(): array {
 
 /** Групи послуг БТІ (діти сторінки /bti/, крім техпаспортів) — для меню, розділу й цін */
 function bti_bti_groups(): array {
-    $build = ['skhema-namiriv-zabudovy', 'povidomlennya-pro-pochatok-robit', 'povidomlennya-pro-hotovnist', 'vvedennya-v-ekspluatatsiyu', 'uzakonennya-samobudu', 'otrymannya-adresy', 'reiestratsiia-prava-vlasnosti'];
+    $build = ['skhema-namiriv-zabudovy', 'povidomlennya-pro-pochatok-robit', 'povidomlennya-pro-hotovnist', 'vvedennya-v-ekspluatatsiyu', 'uzakonennya-samobudu', 'budivelna-amnistiya', 'uzakonennya-prybudovy', 'vvedennya-sadovoho-dachnoho-budynku', 'uzakonennya-rekonstruktsii', 'obstezhennya-samobudu', 'otrymannya-adresy', 'reiestratsiia-prava-vlasnosti'];
     $g = ['dovidky' => [], 'budivnytstvo' => []];
     foreach (bti_children(bti_page('bti')) as $p) {
         if ($p->post_name === 'tehpasport') continue;
